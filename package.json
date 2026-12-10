@@ -1,0 +1,13 @@
+{
+  "name": "taiwan-3d-multiplayer-server",
+  "version": "1.0.0",
+  "description": "p5.js 與 Three.js 3D 場景多人連線伺服器（Express + Socket.IO）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "socket.io": "^4.8.0"
+  }
+}

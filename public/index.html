@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣 22 縣市 3D 浮島數學集章</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 開始角色設定視窗 -->
+  <div id="start-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>建立你的旅行角色</h2>
+
+      <div class="form-group">
+        <label for="nickname-input">玩家暱稱</label>
+        <input id="nickname-input" type="text" maxlength="12" placeholder="輸入暱稱（預設：旅人）" />
+      </div>
+
+      <div class="form-group">
+        <label>性別</label>
+        <div id="gender-group" class="choice-row">
+          <button type="button" class="choice-btn active" data-val="male">男生</button>
+          <button type="button" class="choice-btn" data-val="female">女生</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>上衣顏色</label>
+        <div id="shirt-colors" class="swatch-row"></div>
+      </div>
+
+      <div class="form-group">
+        <label>頭髮顏色</label>
+        <div id="hair-colors" class="swatch-row"></div>
+      </div>
+
+      <div class="form-group">
+        <label>是否背背包</label>
+        <div id="backpack-group" class="choice-row">
+          <button type="button" class="choice-btn active" data-val="true">背背包</button>
+          <button type="button" class="choice-btn" data-val="false">不背背包</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>是否帶著寵物</label>
+        <div id="pet-group" class="choice-row">
+          <button type="button" class="choice-btn active" data-val="true">帶著寵物</button>
+          <button type="button" class="choice-btn" data-val="false">不帶寵物</button>
+        </div>
+      </div>
+
+      <button id="start-game-btn" type="button" class="start-btn">開始冒險</button>
+    </div>
+  </div>
+
+  <!-- 數學選擇題視窗 -->
+  <div id="quiz-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card">
+      <div class="quiz-header">
+        <span id="quiz-county-badge" class="county-badge">數學集章考題</span>
+        <button id="quiz-close-btn" type="button" class="icon-close-btn">✕</button>
+      </div>
+      <p id="quiz-question-text" class="quiz-question"></p>
+      <div id="quiz-options-list" class="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback"></div>
+      <div class="quiz-actions">
+        <button id="quiz-submit-btn" type="button" class="start-btn">送出答案</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全部答對完成橫幅 -->
+  <div id="completion-banner" class="completion-banner" style="display: none;">
+    <div class="completion-card">
+      <div class="completion-title">🎉 恭喜完成所有集章挑戰！</div>
+      <div class="completion-sub">你已經收集完成所有數學集章，可以繼續在 3D 浮島道路上探索或與同學聊天！</div>
+      <button id="completion-dismiss-btn" type="button" class="completion-btn">繼續探索</button>
+    </div>
+  </div>
+
+  <!-- 底部短暫提示訊息 -->
+  <div id="status-toast" class="toast-msg"></div>
+
+  <!-- 右下角多人聊天室與廣播面板 -->
+  <div id="mp-panel" class="mp-panel">
+    <div class="mp-section-title">
+      <span>💬 全班多人聊天室</span>
+      <span id="mp-online-count" class="mp-online-badge">線上 0 人</span>
+    </div>
+    <div id="mp-chat-messages" class="mp-chat-box"></div>
+    <div class="mp-chat-form">
+      <input id="mp-chat-input" type="text" maxlength="120" placeholder="輸入訊息按 Enter 送出..." />
+      <button id="mp-chat-send" type="button">送出</button>
+    </div>
+    <div class="mp-chat-form" style="margin-bottom: 0;">
+      <input id="mp-shout-input" type="text" maxlength="80" placeholder="發送全班提示／打招呼..." />
+      <button id="mp-shout-send" type="button">廣播</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="libraries/p5.min.js"></script>
+  <script src="https://cfchen58.synology.me:3443/mp.js"></script>
+  <script src="scene.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
